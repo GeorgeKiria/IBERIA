@@ -1303,7 +1303,13 @@
             <div class="success-message" id="successMessage">
                 ✓ Спасибо! Ваша заявка успешно отправлена. Мы свяжемся с вами в ближайшее время.
             </div>
-            <form id="contactForm" onsubmit="handleSubmit(event)">
+            <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleSubmit(event)">
+                <!-- Скрытое поле для защиты от спама -->
+                <input type="hidden" name="form-name" value="contact">
+                <div style="display: none;">
+                    <label>Don't fill this out: <input name="bot-field"></label>
+                </div>
+
                 <div class="form-group">
                     <label for="parentName">Имя родителя *</label>
                     <input type="text" id="parentName" name="parentName" required>
@@ -1609,44 +1615,44 @@
             }, 3000);
         }, 2000);
 
-        // Form submission handler
+        // Form submission handler for Netlify Forms
         function handleSubmit(event) {
             event.preventDefault();
 
-            const formData = new FormData();
-            formData.append('parentName', document.getElementById('parentName').value);
-            formData.append('childName', document.getElementById('childName').value);
-            formData.append('childAge', document.getElementById('childAge').value);
-            formData.append('email', document.getElementById('email').value);
-            formData.append('phone', document.getElementById('phone').value);
-            formData.append('message', document.getElementById('message').value);
-
-            const submitBtn = event.target.querySelector('.submit-btn');
+            const form = event.target;
+            const submitBtn = form.querySelector('.submit-btn');
             const originalText = submitBtn.textContent;
+
+            // Disable button and show loading
             submitBtn.disabled = true;
             submitBtn.textContent = 'Отправка...';
 
-            fetch('send-form.php', {
+            // Get form data
+            const formData = new FormData(form);
+
+            // Submit to Netlify
+            fetch('/', {
                 method: 'POST',
-                body: formData
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(formData).toString()
             })
-            .then(response => response.json())
-            .then(data => {
+            .then(response => {
                 submitBtn.disabled = false;
                 submitBtn.textContent = originalText;
 
-                if (data.success) {
+                if (response.ok) {
+                    // Show success message
                     const successMessage = document.getElementById('successMessage');
                     successMessage.classList.add('show');
-                    document.getElementById('contactForm').reset();
+                    form.reset();
 
                     setTimeout(() => {
                         successMessage.classList.remove('show');
-                    }, 5000);
+                    }, 7000);
 
                     successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 } else {
-                    alert('Ошибка: ' + (data.message || 'Не удалось отправить заявку'));
+                    throw new Error('Network response was not ok');
                 }
             })
             .catch(error => {
