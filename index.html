@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>იბერია - Грузинский танцевальный ансамбль</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --burgundy: #8B1538;
+            --deep-red: #A91D3A;
+            --gold: #D4AF37;
+            --accent: #FF6B35;
+            --black: #000000;
+            --white: #FFFFFF;
+            --dark-gray: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Логотип - изображение */
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            margin-right: 1rem;
+            animation: logoFloat 3s ease-in-out infinite;
+            border-radius: 10px;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .ensemble-name {
+            font-family: 'Philosopher', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+            transition: width 0.3s ease;
+            box-shadow: 0 2px 8px rgba(139, 92, 246, 0.5);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.5);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.8);
+            background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 10000;
+            position: relative;
+        }
+
+        .burger span {
+            width: 30px;
+            height: 3px;
+            background: var(--white);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        .desktop-only {
+            display: inline-block;
+        }
+
+        .mobile-only {
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 100px;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg,
+                rgba(0, 0, 0, 0.7) 0%,
+                rgba(0, 0, 0, 0.5) 50%,
+                rgba(0, 0, 0, 0.7) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            z-index: 3;
+            animation: fadeInUp 1s ease-out;
+            max-width: 1200px;
+            padding: 2rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+            color: var(--white);
+        }
+
+        .hero-name {
+            font-size: 7rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 4px 4px 12px rgba(0,0,0,0.7);
+            letter-spacing: 5px;
+            line-height: 1.2;
+        }
+
+        .name-animated {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            line-height: 1.8;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btn {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            color: var(--white);
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.9);
+            background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section:nth-child(even) {
+            background: var(--dark-gray);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--white);
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+            box-shadow: 0 2px 10px rgba(139, 92, 246, 0.6);
+        }
+
+        /* About Section */
+        #about {
+            position: relative;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--dark-gray), #2a2a2a);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2rem;
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* Gallery */
+        .gallery-slider {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .gallery-main-image {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(255, 255, 255, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            background: var(--dark-gray);
+        }
+
+        .gallery-main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-main-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .gallery-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .gallery-arrow:hover {
+            background: rgba(139, 92, 246, 0.9);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.7);
+        }
+
+        .gallery-arrow svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .gallery-arrow-left {
+            left: 20px;
+        }
+
+        .gallery-arrow-right {
+            right: 20px;
+        }
+
+        .gallery-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-thumbnail {
+            height: 120px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .gallery-thumbnail::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-thumbnail.active::after {
+            opacity: 0;
+        }
+
+        .gallery-thumbnail:hover::after {
+            opacity: 0;
+        }
+
+        .gallery-thumbnail.active {
+            border-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.4);
+        }
+
+        .gallery-thumbnail:hover {
+            border-color: rgba(255, 255, 255, 1);
+            transform: translateY(-5px);
+        }
+
+        .gallery-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Contact Form Section */
+        #contacts {
+            position: relative;
+            padding: 4rem 2rem;
+            background: var(--dark-gray);
+        }
+
+        #contacts .section-title {
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.9);
+            background: transparent;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            display: inline-block;
+            width: auto;
+            margin-left: 50%;
+            transform: translateX(-50%);
+        }
+
+        #contacts::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('form-background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            opacity: 0.7;
+            z-index: 0;
+        }
+
+        #contacts > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: transparent;
+            backdrop-filter: none;
+            padding: 2rem;
+            border-radius: 20px;
+            border: none;
+            box-shadow: none;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 700;
+            color: var(--white);
+            font-size: 1.1rem;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 1), 0 0 10px rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            background: transparent;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--white);
+            transition: all 0.3s ease;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 1), 0 0 8px rgba(0, 0, 0, 0.9);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 1);
+            border-width: 4px;
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.5), 0 0 25px rgba(255, 255, 255, 0.8);
+            background: transparent;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 1), 0 0 10px rgba(0, 0, 0, 1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 1);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.8);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(10px);
+            z-index: 10001;
+            overflow: hidden;
+            transition: height 0.4s ease;
+        }
+
+        .modal.active {
+            height: 100vh;
+        }
+
+        .modal-content {
+            background: rgba(26, 26, 26, 0.98);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-bottom: 3px solid rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 0 0 20px 20px;
+            max-width: 600px;
+            width: 90%;
+            margin: 100px auto 0;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(255, 255, 255, 0.4);
+            opacity: 0;
+            transform: translateY(-50px);
+            transition: all 0.4s ease 0.1s;
+        }
+
+        .modal.active .modal-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--white);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            font-weight: 300;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            background: rgba(139, 92, 246, 0.9);
+            color: var(--white);
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.6);
+        }
+
+        .modal-title {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            text-align: center;
+            padding-right: 40px;
+        }
+
+        .contact-info {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-info h3 {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-left: 1.5rem;
+            color: var(--white);
+            word-break: break-word;
+        }
+
+        .contact-info a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-block;
+            padding: 0.5rem 0.8rem;
+            border-radius: 8px;
+            border: 1px solid transparent;
+        }
+
+        .contact-info a:hover {
+            color: var(--gold);
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 3px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .contact-info a:active {
+            transform: scale(0.98);
+        }
+
+        .link-icon {
+            display: inline-block;
+            font-size: 1.2em;
+            margin-right: 0.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-info a:hover .link-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .map-container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.5);
+            border-color: rgba(255, 255, 255, 1);
+        }
+
+        .map-container iframe {
+            display: block;
+            width: 100%;
+        }
+
+        .modal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #8b5cf6, #a78bfa);
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(139, 92, 246, 0.5);
+        }
+
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #a78bfa, #8b5cf6);
+        }
+
+        /* Social Media Section */
+        .social-section {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, #1a1a1a 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .social-subtitle {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 15px;
+            padding: 1.5rem 1rem;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .social-card:hover::before {
+            opacity: 1;
+        }
+
+        .social-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.4);
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.4s ease;
+        }
+
+        .social-icon svg {
+            width: 28px;
+            height: 28px;
+            transition: transform 0.4s ease;
+        }
+
+        .social-card:hover .social-icon svg {
+            transform: scale(1.2);
+        }
+
+        .social-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--white);
+            transition: color 0.3s ease;
+        }
+
+        .social-handle {
+            font-size: 0.85rem;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+
+        .social-card.youtube:hover {
+            border-color: #FF0000;
+        }
+
+        .social-card.youtube .social-icon {
+            background: rgba(255, 0, 0, 0.1);
+            color: #FF0000;
+        }
+
+        .social-card.youtube:hover .social-icon {
+            background: #FF0000;
+            color: white;
+        }
+
+        .social-card.instagram:hover {
+            border-color: #E4405F;
+        }
+
+        .social-card.instagram .social-icon {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+        }
+
+        .social-card.instagram:hover .social-icon {
+            box-shadow: 0 0 20px rgba(228, 64, 95, 0.6);
+        }
+
+        .social-card.tiktok:hover {
+            border-color: #000000;
+        }
+
+        .social-card.tiktok .social-icon {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+        }
+
+        .social-card.tiktok:hover .social-icon {
+            background: #000000;
+            box-shadow: 0 0 20px rgba(255, 0, 80, 0.4);
+        }
+
+        .social-card.telegram:hover {
+            border-color: #0088cc;
+        }
+
+        .social-card.telegram .social-icon {
+            background: rgba(0, 136, 204, 0.1);
+            color: #0088cc;
+        }
+
+        .social-card.telegram:hover .social-icon {
+            background: #0088cc;
+            color: white;
+        }
+
+        .social-card.whatsapp:hover {
+            border-color: #25D366;
+        }
+
+        .social-card.whatsapp .social-icon {
+            background: rgba(37, 211, 102, 0.1);
+            color: #25D366;
+        }
+
+        .social-card.whatsapp:hover .social-icon {
+            background: #25D366;
+            color: white;
+        }
+
+        .social-card.facebook:hover {
+            border-color: #1877F2;
+        }
+
+        .social-card.facebook .social-icon {
+            background: rgba(24, 119, 242, 0.1);
+            color: #1877F2;
+        }
+
+        .social-card.facebook:hover .social-icon {
+            background: #1877F2;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            border-top: 2px solid rgba(255, 255, 255, 0.8);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                gap: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 4rem;
+            }
+
+            .modal-content {
+                max-width: 550px;
+                width: 85%;
+                padding: 2.5rem;
+            }
+
+            .modal-title {
+                font-size: 2.2rem;
+            }
+
+            .contact-info h3 {
+                font-size: 1.2rem;
+            }
+
+            .contact-info p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .burger {
+                display: flex !important;
+            }
+
+            .desktop-only {
+                display: none !important;
+            }
+
+            .mobile-only {
+                display: block !important;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(0, 0, 0, 0.92);
+                backdrop-filter: blur(15px);
+                border-bottom: 3px solid rgba(255, 255, 255, 0.9);
+                width: 100%;
+                height: 0;
+                padding: 0;
+                gap: 0;
+                overflow: hidden;
+                transition: all 0.4s ease;
+                box-shadow: 0 10px 30px rgba(255, 255, 255, 0.5);
+                z-index: 9999;
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+
+            .nav-menu.active {
+                height: 100vh;
+                padding-top: 120px;
+                padding-bottom: 2rem;
+                opacity: 1;
+                visibility: visible;
+                pointer-events: all;
+            }
+
+            .nav-menu li {
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+                opacity: 0;
+                transform: translateY(-20px);
+                transition: all 0.3s ease;
+            }
+
+            .nav-menu.active li {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .nav-menu.active li:nth-child(1) { transition-delay: 0.1s; }
+            .nav-menu.active li:nth-child(2) { transition-delay: 0.2s; }
+            .nav-menu.active li:nth-child(3) { transition-delay: 0.3s; }
+            .nav-menu.active li:nth-child(4) { transition-delay: 0.4s; }
+            .nav-menu.active li:nth-child(5) { transition-delay: 0.5s; }
+
+            .nav-menu li:last-child {
+                border-bottom: none;
+            }
+
+            .nav-menu a {
+                display: block;
+                padding: 1.5rem 2rem;
+                font-size: 1.5rem;
+                color: var(--white);
+                font-weight: 600;
+            }
+
+            .nav-menu a:hover {
+                background: rgba(255, 255, 255, 0.2);
+                color: var(--accent);
+            }
+
+            .nav-menu a::after {
+                display: none;
+            }
+
+            .mobile-contact-item {
+                border-top: 2px solid rgba(255, 255, 255, 0.8) !important;
+                border-bottom: none !important;
+                padding: 1rem;
+                margin-top: 1rem;
+            }
+
+            .mobile-contact-btn {
+                width: 100%;
+                background: linear-gradient(135deg, var(--accent), #ff8555);
+                color: var(--white);
+                padding: 1.2rem 2rem;
+                border: none;
+                border-radius: 15px;
+                font-size: 1.3rem;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                box-shadow: 0 5px 20px rgba(255, 255, 255, 0.4);
+                font-family: 'Cormorant Garamond', serif;
+            }
+
+            .mobile-contact-btn:hover {
+                background: linear-gradient(135deg, #ff8555, var(--accent));
+                transform: translateY(-2px);
+                box-shadow: 0 7px 25px rgba(255, 255, 255, 0.6);
+            }
+
+            .mobile-contact-btn:active {
+                transform: translateY(0);
+            }
+
+            .hero {
+                height: 80vh;
+                margin-top: 80px;
+            }
+
+            /* ИСПРАВЛЕНО: Текст "Ансамбль Грузинского Народного Танца" */
+            .hero-title {
+                font-size: 1.3rem;
+                line-height: 1.4;
+                margin-bottom: 1rem;
+                padding: 0 1rem;
+            }
+
+            .hero-name {
+                font-size: 3.5rem;
+                letter-spacing: 2px;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+            }
+
+            /* ИСПРАВЛЕНО: Кнопка "Записаться на занятия" */
+            .hero-btn {
+                padding: 1.1rem 2.5rem;
+                font-size: 1.1rem;
+                display: inline-block;
+                width: auto;
+                max-width: 90%;
+            }
+
+            #contacts::before {
+                background-attachment: scroll;
+                background-size: cover;
+                background-position: center center;
+            }
+
+            .modal-content {
+                padding: 2rem 1.5rem;
+                margin-top: 80px;
+                border-radius: 0 0 15px 15px;
+                max-height: calc(100vh - 80px);
+                overflow-y: auto;
+                width: 95%;
+            }
+
+            .modal-title {
+                font-size: 1.8rem;
+                padding-right: 35px;
+            }
+
+            .close-modal {
+                width: 40px;
+                height: 40px;
+                font-size: 1.8rem;
+                top: 0.8rem;
+                right: 0.8rem;
+            }
+
+            .contact-info {
+                padding: 0.8rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .contact-info h3 {
+                font-size: 1.1rem;
+            }
+
+            .contact-info p {
+                font-size: 0.95rem;
+                margin-left: 1rem;
+            }
+
+            .map-container {
+                margin-top: 1.5rem;
+            }
+
+            .map-container iframe {
+                height: 250px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-main-image {
+                height: 450px;
+            }
+
+            .gallery-arrow {
+                width: 50px;
+                height: 50px;
+            }
+
+            .gallery-arrow svg {
+                width: 25px;
+                height: 25px;
+            }
+
+            .gallery-arrow-left {
+                left: 10px;
+            }
+
+            .gallery-arrow-right {
+                right: 10px;
+            }
+
+            .gallery-thumbnails {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.8rem;
+            }
+
+            .gallery-thumbnail {
+                height: 100px;
+            }
+
+            .social-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+
+            .social-card {
+                padding: 1.2rem 0.8rem;
+            }
+
+            .social-icon {
+                width: 45px;
+                height: 45px;
+            }
+
+            .social-icon svg {
+                width: 24px;
+                height: 24px;
+            }
+
+            .social-name {
+                font-size: 1rem;
+            }
+
+            .social-handle {
+                font-size: 0.8rem;
+            }
+
+            .form-container {
+                padding: 1.8rem 1.5rem;
+                max-width: 600px;
+            }
+
+            .form-group {
+                margin-bottom: 1rem;
+            }
+
+            .form-group label {
+                font-size: 0.95rem;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                padding: 0.7rem;
+                font-size: 0.95rem;
+            }
+
+            .form-group textarea {
+                min-height: 90px;
+            }
+
+            .submit-btn {
+                padding: 0.9rem;
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                padding: 1rem;
+            }
+
+            .logo-img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .ensemble-name {
+                font-size: 1.5rem;
+            }
+
+            /* ИСПРАВЛЕНО: Еще лучше для очень маленьких экранов */
+            .hero-title {
+                font-size: 1.1rem;
+                letter-spacing: 0.5px;
+                margin-bottom: 0.8rem;
+                line-height: 1.5;
+                padding: 0 0.5rem;
+            }
+
+            .hero-name {
+                font-size: 2.2rem;
+                letter-spacing: 1px;
+                margin-bottom: 1rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.95rem;
+                padding: 0 0.5rem;
+                line-height: 1.6;
+                margin-bottom: 1.5rem;
+            }
+
+            /* ИСПРАВЛЕНО: Кнопка для маленьких экранов */
+            .hero-btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+                width: auto;
+                max-width: 85%;
+                white-space: normal;
+                line-height: 1.3;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .about-text {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+
+            .about-text p {
+                margin-bottom: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .section-title::after {
+                width: 60px;
+                height: 3px;
+            }
+
+            .form-group label {
+                font-size: 0.9rem;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                font-size: 0.9rem;
+                padding: 0.8rem;
+            }
+
+            .submit-btn {
+                padding: 0.9rem;
+                font-size: 1rem;
+            }
+
+            #contacts::before {
+                background-attachment: scroll;
+                background-size: cover;
+                background-position: center;
+                opacity: 0.6;
+            }
+
+            .form-container {
+                padding: 1.5rem 1rem;
+            }
+
+            .gallery-main-image {
+                height: 350px;
+            }
+
+            .gallery-counter {
+                top: 10px;
+                right: 10px;
+                padding: 0.5rem 1rem;
+                font-size: 1rem;
+            }
+
+            .gallery-arrow {
+                width: 45px;
+                height: 45px;
+            }
+
+            .gallery-arrow svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .gallery-thumbnails {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.5rem;
+                margin-top: 1.5rem;
+            }
+
+            .gallery-thumbnail {
+                height: 80px;
+            }
+
+            .contact-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .modal-content {
+                padding: 1.5rem 1rem;
+                margin-top: 70px;
+                width: 98%;
+                max-height: calc(100vh - 70px);
+            }
+
+            .modal-title {
+                font-size: 1.5rem;
+                margin-bottom: 1.5rem;
+                padding-right: 30px;
+            }
+
+            .close-modal {
+                width: 35px;
+                height: 35px;
+                font-size: 1.5rem;
+                top: 0.5rem;
+                right: 0.5rem;
+            }
+
+            .contact-info {
+                padding: 0.6rem;
+                margin-bottom: 1rem;
+                border-left: 3px solid rgba(255, 255, 255, 0.8);
+            }
+
+            .contact-info h3 {
+                font-size: 1rem;
+                gap: 0.3rem;
+            }
+
+            .contact-info p {
+                font-size: 0.9rem;
+                margin-left: 0.5rem;
+            }
+
+            .map-container iframe {
+                height: 200px;
+            }
+
+            #contacts {
+                padding: 3rem 1rem;
+            }
+
+            #contacts::before {
+                background-attachment: scroll;
+            }
+
+            .form-container {
+                padding: 1.5rem 1rem;
+                max-width: 100%;
+            }
+
+            .form-group {
+                margin-bottom: 0.9rem;
+            }
+
+            .form-group label {
+                font-size: 0.9rem;
+                margin-bottom: 0.3rem;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                padding: 0.7rem;
+                font-size: 0.9rem;
+            }
+
+            .form-group textarea {
+                min-height: 80px;
+            }
+
+            .submit-btn {
+                padding: 0.8rem;
+                font-size: 0.95rem;
+            }
+
+            .social-section {
+                padding: 2.5rem 1rem;
+            }
+
+            .social-subtitle {
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .social-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.8rem;
+            }
+
+            .social-card {
+                padding: 1rem 0.5rem;
+                border-radius: 12px;
+            }
+
+            .social-icon {
+                width: 35px;
+                height: 35px;
+            }
+
+            .social-icon svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .social-name {
+                font-size: 0.85rem;
+            }
+
+            .social-handle {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.6rem;
+            }
+
+            .social-card {
+                padding: 0.8rem 0.4rem;
+            }
+
+            .social-icon {
+                width: 32px;
+                height: 32px;
+            }
+
+            .social-icon svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .social-name {
+                font-size: 0.75rem;
+            }
+
+            .social-handle {
+                font-size: 0.65rem;
+            }
+
+            #contacts::before {
+                background-attachment: scroll;
+                background-size: cover;
+                background-position: center;
+                opacity: 0.5;
+            }
+
+            .form-container {
+                padding: 1rem 0.5rem;
+            }
+
+            .form-group label {
+                font-size: 0.85rem;
+                padding: 0.3rem 0.6rem;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="logo1.jpg" alt="Логотип იბერია" class="logo-img">
+                <div class="ensemble-name" id="headerName">იბერია</div>
+            </div>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" onclick="document.getElementById('burger').classList.remove('active'); document.getElementById('navMenu').classList.remove('active'); document.body.style.overflow = 'auto';">Главное</a></li>
+                    <li><a href="#about" onclick="document.getElementById('burger').classList.remove('active'); document.getElementById('navMenu').classList.remove('active'); document.body.style.overflow = 'auto';">О нас</a></li>
+                    <li><a href="#gallery" onclick="document.getElementById('burger').classList.remove('active'); document.getElementById('navMenu').classList.remove('active'); document.body.style.overflow = 'auto';">Галерея</a></li>
+                    <li><a href="#contacts" onclick="document.getElementById('burger').classList.remove('active'); document.getElementById('navMenu').classList.remove('active'); document.body.style.overflow = 'auto';">Контакты</a></li>
+                    <li class="mobile-contact-item mobile-only">
+                        <button class="mobile-contact-btn" onclick="document.getElementById('burger').classList.remove('active'); document.getElementById('navMenu').classList.remove('active'); document.getElementById('contactModal').classList.add('active');">
+                            📞 Связаться с нами
+                        </button>
+                    </li>
+                </ul>
+                <button class="contact-btn desktop-only" onclick="document.getElementById('contactModal').classList.add('active'); document.body.style.overflow = 'hidden';">Связаться с нами</button>
+            </nav>
+            <div class="burger" id="burger" onclick="this.classList.toggle('active'); document.getElementById('navMenu').classList.toggle('active'); document.body.style.overflow = this.classList.contains('active') ? 'hidden' : 'auto';">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="clip.mp4" type="video/mp4">
+            Ваш браузер не поддерживает видео.
+        </video>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">Ансамбль Грузинского Народного Танца</h1>
+            <h2 class="hero-name">
+                <span class="name-animated" id="animatedName">Иберия</span>
+            </h2>
+            <p class="hero-subtitle">Основан в 2015 году Георгием Кирия.<br>Присоединяйтесь к нам и окунитесь в мир грузинской культуры</p>
+            <button class="hero-btn" onclick="document.getElementById('contacts').scrollIntoView({behavior: 'smooth'})">Записаться на занятия</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">О нас</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Танцевальный ансамбль <strong>"იბერია" (Иберия)</strong> – это место, где оживает многовековая культура Грузии через искусство танца. Основанный в 2015 году под руководством Георгия Кирия, наш коллектив за годы своей деятельности стал известен яркими выступлениями и бережным сохранением традиций грузинского танцевального искусства.</p>
+
+                <p>Мы сохраняем и передаем традиции грузинского народного танца, обучая детей и взрослых изящным движениям, которые рассказывают истории гор, долин и героического прошлого нашего народа. Наш ансамбль объединяет талантливых исполнителей разного возраста, которые с огромной любовью и уважением относятся к богатому культурному наследию Грузии.</p>
+
+                <p>Наши профессиональные хореографы с многолетним опытом создают атмосферу, где каждый может раскрыть свой талант, развить координацию, гибкость и чувство ритма. Мы регулярно принимаем участие в фестивалях, концертах и культурных мероприятиях, демонстрируя красоту и мощь грузинского танца.</p>
+
+                <p><em>Присоединяйтесь к нам, чтобы почувствовать ритм грузинских танцев и стать частью нашей дружной творческой семьи!</em></p>
+            </div>
+            <div class="about-image">
+                <img src="jeirani.jpg" alt="Танцевальный ансамбль Иберия">
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2 class="section-title">Галерея</h2>
+
+        <div class="gallery-slider">
+            <div class="gallery-main-image">
+                <img id="mainGalleryImage" src="uchxresti.jpg" alt="Фото ансамбля">
+                <div class="gallery-counter">
+                    <span id="currentSlide">1</span> / <span id="totalSlides">6</span>
+                </div>
+            </div>
+
+            <button class="gallery-arrow gallery-arrow-left" onclick="changeGallerySlide(-1)" aria-label="Предыдущее фото">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+            <button class="gallery-arrow gallery-arrow-right" onclick="changeGallerySlide(1)" aria-label="Следующее фото">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+
+            <div class="gallery-thumbnails">
+                <div class="gallery-thumbnail active" onclick="goToGallerySlide(0)">
+                    <img src="uchxresti.jpg" alt="Миниатюра 1">
+                </div>
+                <div class="gallery-thumbnail" onclick="goToGallerySlide(1)">
+                    <img src="muxambazi.jpg" alt="Миниатюра 2">
+                </div>
+                <div class="gallery-thumbnail" onclick="goToGallerySlide(2)">
+                    <img src="khorumi.jpg" alt="Миниатюра 3">
+                </div>
+                <div class="gallery-thumbnail" onclick="goToGallerySlide(3)">
+                    <img src="jeirani.jpg" alt="Миниатюра 4">
+                </div>
+                <div class="gallery-thumbnail" onclick="goToGallerySlide(4)">
+                    <img src="samanielene.jpg" alt="Миниатюра 5">
+                </div>
+                <div class="gallery-thumbnail" onclick="goToGallerySlide(5)">
+                    <img src="samanilika.jpg" alt="Миниатюра 6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contacts">
+        <h2 class="section-title">Форма записи</h2>
+        <div class="form-container">
+            <div class="success-message" id="successMessage">
+                ✓ Спасибо! Ваша заявка успешно отправлена. Мы свяжемся с вами в ближайшее время.
+            </div>
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="parentName">Имя родителя *</label>
+                    <input type="text" id="parentName" name="parentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="childName">Имя ребенка *</label>
+                    <input type="text" id="childName" name="childName" required>
+                </div>
+                <div class="form-group">
+                    <label for="childAge">Возраст ребенка *</label>
+                    <input type="number" id="childAge" name="childAge" min="3" max="18" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Сообщение (необязательно)</label>
+                    <textarea id="message" name="message" placeholder="Расскажите о предпочтениях или задайте вопросы..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Отправить заявку</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="social-section">
+        <h2 class="section-title">Следите за нами в соцсетях</h2>
+        <p class="social-subtitle">Следите за нашими выступлениями, новостями и жизнью ансамбля!</p>
+
+        <div class="social-grid">
+            <a href="https://youtube.com/@iberia._moscow?si=UKDrBYLtomI0gU_C" target="_blank" rel="noopener noreferrer" class="social-card youtube">
+                <div class="social-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                </div>
+                <div class="social-name">YouTube</div>
+                <div class="social-handle">@iberia._moscow</div>
+            </a>
+
+            <a href="https://www.instagram.com/iberia._?igsh=MTUwYWlwenVhYTVyMw==" target="_blank" rel="noopener noreferrer" class="social-card instagram">
+                <div class="social-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </div>
+                <div class="social-name">Instagram</div>
+                <div class="social-handle">@iberia._</div>
+            </a>
+
+            <a href="https://www.tiktok.com/@iberia._?lang=ru-RU" target="_blank" rel="noopener noreferrer" class="social-card tiktok">
+                <div class="social-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                </div>
+                <div class="social-name">TikTok</div>
+                <div class="social-handle">@iberia._</div>
+            </a>
+
+            <a href="https://t.me/+79687026936" target="_blank" rel="noopener noreferrer" class="social-card telegram">
+                <div class="social-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                </div>
+                <div class="social-name">Telegram</div>
+                <div class="social-handle">Написать</div>
+            </a>
+
+            <a href="https://wa.me/79687026936" target="_blank" rel="noopener noreferrer" class="social-card whatsapp">
+                <div class="social-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                </div>
+                <div class="social-name">WhatsApp</div>
+                <div class="social-handle">Написать</div>
+            </a>
+
+            <a href="#" target="_blank" rel="noopener noreferrer" class="social-card facebook" onclick="alert('Добавьте ссылку на Facebook'); return false;">
+                <div class="social-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                </div>
+                <div class="social-name">Facebook</div>
+                <div class="social-handle">Скоро</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 იბერია - Грузинский танцевальный ансамбль. Все права защищены.</p>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div class="modal" id="contactModal" onclick="if(event.target === this) { this.classList.remove('active'); document.body.style.overflow = 'auto'; }">
+        <div class="modal-content">
+            <button class="close-modal" onclick="document.getElementById('contactModal').classList.remove('active'); document.body.style.overflow = 'auto';">&times;</button>
+            <h2 class="modal-title">Свяжитесь с нами</h2>
+
+            <div class="contact-info">
+                <h3>📧 Email</h3>
+                <p>
+                    <a href="mailto:iberiadance@mail.ru" title="Нажмите, чтобы написать нам письмо" class="contact-link">
+                        <span class="link-icon">✉️</span> iberiadance@mail.ru
+                    </a>
+                </p>
+            </div>
+
+            <div class="contact-info">
+                <h3>📱 Телефон</h3>
+                <p>
+                    <a href="tel:+79687026936"
+                       title="Нажмите, чтобы позвонить"
+                       class="contact-link">
+                        <span class="link-icon">📞</span> +7 (968) 702-69-36
+                    </a>
+                </p>
+            </div>
+
+            <div class="contact-info">
+                <h3>📍 Адрес</h3>
+                <p>
+                    <a href="https://yandex.ru/maps/?text=Большой Овчинниковский переулок, 24с4, Москва"
+                       target="_blank"
+                       title="Нажмите, чтобы открыть адрес на Яндекс.Картах"
+                       class="contact-link">
+                        <span class="link-icon">🗺️</span> ул. Большой Овчинниковский переулок, 24с4<br>
+                        <span style="margin-left: 2rem;">Москва, Россия</span>
+                    </a>
+                </p>
+            </div>
+
+            <div class="map-container" title="Кликните на карту для открытия в полном размере">
+                <a href="https://yandex.ru/maps/?text=Большой Овчинниковский переулок, 24с4, Москва" target="_blank" style="display: block; position: relative;">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2246.5227895647896!2d37.62845731593!3d55.74110698055!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a5b7b0a8a2f%3A0x1234567890abcdef!2z0JHQvtC70YzRiNC-0Lkg0J7QstGH0LjQvdC90LjQutC-0LLRgdC60LjQuSDQv9C10YDQtdGD0LvQvtC6LCAyNNGBNCwg0JzQvtGB0LrQstCwLCDQoNC-0YHRgdC40Y8sIDExOTE4NQ!5e0!3m2!1sru!2s!4v1234567890123!5m2!1sru!2s"
+                        width="100%"
+                        height="300"
+                        style="border:0; pointer-events: none;"
+                        allowfullscreen=""
+                        loading="lazy">
+                    </iframe>
+                    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: transparent; cursor: pointer;"></div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Анимация смены языков
+        window.addEventListener('load', function() {
+            const headerEl = document.getElementById('headerName');
+            const heroEl = document.getElementById('animatedName');
+
+            const headerNames = ['იბერია', 'Иберия', 'IBERIA'];
+            const heroNames = ['Иберия', 'IBERIA', 'იბერია'];
+            let headerIndex = 0;
+            let heroIndex = 0;
+
+            function changeHeader() {
+                headerEl.style.opacity = '0';
+                headerEl.style.transform = 'scale(0.8)';
+
+                setTimeout(function() {
+                    headerIndex = (headerIndex + 1) % 3;
+                    headerEl.textContent = headerNames[headerIndex];
+                    headerEl.style.opacity = '1';
+                    headerEl.style.transform = 'scale(1)';
+                }, 500);
+            }
+
+            function changeHero() {
+                heroEl.style.opacity = '0';
+                heroEl.style.transform = 'translateY(-20px)';
+
+                setTimeout(function() {
+                    heroIndex = (heroIndex + 1) % 3;
+                    heroEl.textContent = heroNames[heroIndex];
+                    heroEl.style.opacity = '1';
+                    heroEl.style.transform = 'translateY(0)';
+                }, 500);
+            }
+
+            setTimeout(function() {
+                changeHeader();
+                changeHero();
+
+                setInterval(function() {
+                    changeHeader();
+                    changeHero();
+                }, 3000);
+            }, 2000);
+        });
+
+        // Галерея
+        const galleryImages = [
+            'uchxresti.jpg',
+            'muxambazi.jpg',
+            'khorumi.jpg',
+            'jeirani.jpg',
+            'samanielene.jpg',
+            'samanilika.jpg'
+        ];
+
+        let currentGallerySlide = 0;
+
+        function changeGallerySlide(direction) {
+            currentGallerySlide += direction;
+
+            if (currentGallerySlide < 0) {
+                currentGallerySlide = galleryImages.length - 1;
+            } else if (currentGallerySlide >= galleryImages.length) {
+                currentGallerySlide = 0;
+            }
+
+            updateGallery();
+        }
+
+        function goToGallerySlide(index) {
+            currentGallerySlide = index;
+            updateGallery();
+        }
+
+        function updateGallery() {
+            const mainImage = document.getElementById('mainGalleryImage');
+            if (mainImage) {
+                mainImage.src = galleryImages[currentGallerySlide];
+                mainImage.alt = `Фото ансамбля ${currentGallerySlide + 1}`;
+            }
+
+            const currentSlideEl = document.getElementById('currentSlide');
+            if (currentSlideEl) {
+                currentSlideEl.textContent = currentGallerySlide + 1;
+            }
+
+            const thumbnails = document.querySelectorAll('.gallery-thumbnail');
+            thumbnails.forEach((thumb, index) => {
+                if (index === currentGallerySlide) {
+                    thumb.classList.add('active');
+                } else {
+                    thumb.classList.remove('active');
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                changeGallerySlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeGallerySlide(1);
+            }
+        });
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        const galleryMain = document.querySelector('.gallery-main-image');
+        if (galleryMain) {
+            galleryMain.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+
+            galleryMain.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                handleGallerySwipe();
+            });
+        }
+
+        function handleGallerySwipe() {
+            if (touchEndX < touchStartX - 50) {
+                changeGallerySlide(1);
+            }
+            if (touchEndX > touchStartX + 50) {
+                changeGallerySlide(-1);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const totalSlidesEl = document.getElementById('totalSlides');
+            if (totalSlidesEl) {
+                totalSlidesEl.textContent = galleryImages.length;
+            }
+            updateGallery();
+        });
+
+        // Форма обратной связи
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            const formData = new FormData();
+            formData.append('parentName', document.getElementById('parentName').value);
+            formData.append('childName', document.getElementById('childName').value);
+            formData.append('childAge', document.getElementById('childAge').value);
+            formData.append('email', document.getElementById('email').value);
+            formData.append('phone', document.getElementById('phone').value);
+            formData.append('message', document.getElementById('message').value);
+
+            const submitBtn = event.target.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправка...';
+
+            fetch('send-form.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+
+                if (data.success) {
+                    const successMessage = document.getElementById('successMessage');
+                    successMessage.classList.add('show');
+
+                    document.getElementById('contactForm').reset();
+
+                    setTimeout(() => {
+                        successMessage.classList.remove('show');
+                    }, 5000);
+
+                    successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    alert('Ошибка: ' + (data.message || 'Не удалось отправить заявку'));
+                }
+            })
+            .catch(error => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+                console.error('Ошибка при отправке формы:', error);
+                alert('Произошла ошибка при отправке. Попробуйте позже.');
+            });
+        }
+    </script>
+</body>
+</html>
